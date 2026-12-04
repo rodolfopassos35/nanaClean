@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const WHATSAPP_NUMBER = "5519991039624";
 
-  // Catálogo inicial (ajuste os valores conforme a tabela da cliente)
+  // Catálogo de serviços da DaisyClean (ajuste os valores conforme a tabela da cliente)
   const CATALOGO = [
     // Colchões
     {
@@ -9,35 +9,35 @@ document.addEventListener("DOMContentLoaded", () => {
       categoria: "Colchões",
       nome: "Colchão Solteiro",
       detalhe: "Com laterais",
-      preco: 129,
+      preco: 150,
     },
     {
       id: "colchao-casal",
       categoria: "Colchões",
       nome: "Colchão Casal",
       detalhe: "Com laterais",
-      preco: 149,
+      preco: 250,
     },
     {
       id: "colchao-queen",
       categoria: "Colchões",
       nome: "Colchão Queen",
       detalhe: "Com laterais",
-      preco: 169,
+      preco: 300,
     },
     {
       id: "colchao-king",
       categoria: "Colchões",
       nome: "Colchão King",
       detalhe: "Com laterais",
-      preco: 189,
+      preco: 380,
     },
     {
       id: "colchao-viuva",
       categoria: "Colchões",
       nome: "Colchão Viúva",
       detalhe: "Com laterais",
-      preco: 139,
+      preco: 200,
     },
     {
       id: "colchao-bebe",
@@ -51,69 +51,53 @@ document.addEventListener("DOMContentLoaded", () => {
       categoria: "Colchões",
       nome: "Base da Cama / Box",
       detalhe: "Avulsa",
-      preco: 49,
+      preco: 50,
     },
 
-    // Sofás (valores exemplo — ajustar com a cliente)
+    // Sofás
     {
       id: "sofa-2-lugares",
       categoria: "Sofás",
       nome: "Sofá 2 Lugares",
       detalhe: "Limpeza profunda",
-      preco: 159,
+      preco: 150,
     },
     {
       id: "sofa-3-lugares",
       categoria: "Sofás",
       nome: "Sofá 3 Lugares",
       detalhe: "Limpeza profunda",
-      preco: 189,
+      preco: 250,
     },
     {
       id: "sofa-retratil-medio",
       categoria: "Sofás",
       nome: "Sofá Retrátil / Canto Médio",
       detalhe: "Até 2,20m",
-      preco: 229,
+      preco: 280,
     },
     {
       id: "sofa-retratil-grande",
       categoria: "Sofás",
       nome: "Sofá Retrátil / Canto Grande",
       detalhe: "Acima de 2,20m",
-      preco: 269,
-    },
-
-    // Faxina Residencial / Comercial
-    {
-      id: "faxina-3h",
-      categoria: "Faxina",
-      nome: "Faxina 3 Horas",
-      detalhe: "Studio, apto pequeno ou manutenção",
-      preco: 150,
-    },
-    {
-      id: "faxina-4h",
-      categoria: "Faxina",
-      nome: "Faxina 4 Horas",
-      detalhe: "Apto ou casa de até 2 quartos",
-      preco: 195,
-    },
-    {
-      id: "faxina-8h",
-      categoria: "Faxina",
-      nome: "Faxina 8 Horas (Diária)",
-      detalhe: "Casa/apto maior ou faxina pesada",
-      preco: 270,
+      preco: 320,
     },
 
     // Poltronas e Cadeiras
     {
       id: "poltrona",
       categoria: "Poltronas e Cadeiras",
-      nome: "Poltrona Decorativa",
+      nome: "Poltrona Pequena",
       detalhe: "Unidade",
-      preco: 79,
+      preco: 70,
+    },
+    {
+      id: "poltrona-grande",
+      categoria: "Poltronas e Cadeiras",
+      nome: "Poltrona Grande",
+      detalhe: "Unidade",
+      preco: 100,
     },
     {
       id: "cadeira-jantar",
@@ -136,29 +120,73 @@ document.addEventListener("DOMContentLoaded", () => {
       categoria: "Automotivo",
       nome: "Bancos Automotivos",
       detalhe: "Jogo completo",
-      preco: 179,
+      preco: 200,
     },
     {
       id: "carro-completo",
       categoria: "Automotivo",
       nome: "Higienização Interna Completa",
       detalhe: "Bancos, teto e carpete",
-      preco: 249,
+      preco: 250,
+    },
+
+    // Tapetes e Carpetes
+    {
+      id: "tapete-pequeno",
+      categoria: "Tapetes e Carpetes",
+      nome: "Tapete Pequeno",
+      detalhe: "Até 1,5m²",
+      preco: 150,
+    },
+    {
+      id: "tapete-medio",
+      categoria: "Tapetes e Carpetes",
+      nome: "Tapete Médio",
+      detalhe: "De 1,5m² a 3m²",
+      preco: 200,
+    },
+    {
+      id: "tapete-grande",
+      categoria: "Tapetes e Carpetes",
+      nome: "Tapete Grande",
+      detalhe: "Acima de 3m²",
+      preco: 250,
+    },
+
+    // Cortinas e Persianas
+    {
+      id: "cortina-pequena",
+      categoria: "Cortinas e Persianas",
+      nome: "Cortina / Persiana Pequena",
+      detalhe: "Até 1,5m²",
+      preco: 100,
+    },
+    {
+      id: "cortina-medio",
+      categoria: "Cortinas e Persianas",
+      nome: "Cortina / Persiana Média",
+      detalhe: "De 1,5m² a 3m²",
+      preco: 170,
+    },
+    {
+      id: "cortina-grande",
+      categoria: "Cortinas e Persianas",
+      nome: "Cortina / Persiana Grande",
+      detalhe: "Acima de 3m²",
+      preco: 250,
     },
   ];
 
   const state = {
     activeCategory: "Colchões",
-    selected: {}, // { [id]: quantidade }
+    selected: {},
   };
 
-  // Ano automático no rodapé
   const yearEl = document.getElementById("currentYear");
   if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
+    yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // Menu mobile
   const menuToggle = document.getElementById("menuToggle");
   const nav = document.getElementById("nav");
 
@@ -176,17 +204,20 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Botões de orçamento rápido nos cards de serviços
+  function openWhatsapp(message) {
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
   document.querySelectorAll(".js-whatsapp-service").forEach((button) => {
     button.addEventListener("click", () => {
       const serviceName = button.dataset.service || "Higienização de Estofados";
-      const message = `Olá! Vim pelo site da NanaClean e gostaria de um orçamento para *${serviceName}* em Campinas.`;
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      openWhatsapp(
+        `Olá! Vim pelo site da DaisyClean e gostaria de um orçamento para *${serviceName}* em Campinas.`,
+      );
     });
   });
 
-  // Renderização e lógica do simulador
   const tabsContainer = document.getElementById("simulatorTabs");
   const itemsContainer = document.getElementById("simulatorItems");
   const summaryList = document.getElementById("summaryList");
@@ -218,38 +249,55 @@ document.addEventListener("DOMContentLoaded", () => {
     const filtered = CATALOGO.filter(
       (item) => item.categoria === state.activeCategory,
     );
-    itemsContainer.innerHTML = "";
+    itemsContainer.replaceChildren();
 
     filtered.forEach((item) => {
       const qty = state.selected[item.id] || 0;
       const card = document.createElement("div");
       card.className = `item-picker-card ${qty > 0 ? "selected" : ""}`;
 
-      card.innerHTML = `
-        <div class="item-picker-info">
-          <h3>${item.nome}</h3>
-          <p>${item.detalhe}</p>
-          <span class="item-picker-price">${formatBRL(item.preco)}</span>
-        </div>
-        <div class="item-picker-controls">
-          ${
-            qty > 0
-              ? `<button type="button" class="qty-btn remove-btn" aria-label="Remover ${item.nome}">−</button>
-                 <span class="qty-count">${qty}</span>`
-              : ""
-          }
-          <button type="button" class="qty-btn add-btn" aria-label="Adicionar ${item.nome}">+</button>
-        </div>
-      `;
+      const info = document.createElement("div");
+      info.className = "item-picker-info";
 
-      const addBtn = card.querySelector(".add-btn");
-      addBtn.addEventListener("click", () => updateQuantity(item.id, 1));
+      const title = document.createElement("h3");
+      title.textContent = item.nome;
 
-      const removeBtn = card.querySelector(".remove-btn");
-      if (removeBtn) {
+      const detail = document.createElement("p");
+      detail.textContent = item.detalhe;
+
+      const price = document.createElement("span");
+      price.className = "item-picker-price";
+      price.textContent = formatBRL(item.preco);
+
+      info.append(title, detail, price);
+
+      const controls = document.createElement("div");
+      controls.className = "item-picker-controls";
+
+      if (qty > 0) {
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "qty-btn remove-btn";
+        removeBtn.setAttribute("aria-label", `Remover ${item.nome}`);
+        removeBtn.textContent = "−";
         removeBtn.addEventListener("click", () => updateQuantity(item.id, -1));
+
+        const count = document.createElement("span");
+        count.className = "qty-count";
+        count.textContent = String(qty);
+
+        controls.append(removeBtn, count);
       }
 
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "qty-btn add-btn";
+      addBtn.setAttribute("aria-label", `Adicionar ${item.nome}`);
+      addBtn.textContent = "+";
+      addBtn.addEventListener("click", () => updateQuantity(item.id, 1));
+
+      controls.appendChild(addBtn);
+      card.append(info, controls);
       itemsContainer.appendChild(card);
     });
   }
@@ -258,27 +306,39 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!summaryList || !summaryTotal) return;
 
     const entries = Object.entries(state.selected);
+    summaryList.replaceChildren();
+
     if (entries.length === 0) {
-      summaryList.innerHTML = `<p class="summary-empty">Nenhum item selecionado ainda. Clique em <strong>+</strong> nos itens ao lado.</p>`;
+      const empty = document.createElement("p");
+      empty.className = "summary-empty";
+      empty.append("Nenhum item selecionado ainda. Clique em ");
+      const strong = document.createElement("strong");
+      strong.textContent = "+";
+      empty.append(strong, " nos itens ao lado.");
+      summaryList.appendChild(empty);
       summaryTotal.textContent = "R$ 0";
       return;
     }
 
     let total = 0;
-    summaryList.innerHTML = "";
 
     entries.forEach(([id, qty]) => {
       const item = CATALOGO.find((entry) => entry.id === id);
       if (!item) return;
+
       const subtotal = item.preco * qty;
       total += subtotal;
 
       const row = document.createElement("div");
       row.className = "summary-row";
-      row.innerHTML = `
-        <span>${qty}x ${item.nome}</span>
-        <strong>${formatBRL(subtotal)}</strong>
-      `;
+
+      const label = document.createElement("span");
+      label.textContent = `${qty}x ${item.nome}`;
+
+      const value = document.createElement("strong");
+      value.textContent = formatBRL(subtotal);
+
+      row.append(label, value);
       summaryList.appendChild(row);
     });
 
@@ -288,7 +348,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (tabsContainer) {
     tabsContainer.addEventListener("click", (event) => {
       const btn = event.target.closest(".tab-btn");
-      if (!btn) return;
+      if (!btn || !btn.dataset.category) return;
+
       state.activeCategory = btn.dataset.category;
       tabsContainer
         .querySelectorAll(".tab-btn")
@@ -302,37 +363,32 @@ document.addEventListener("DOMContentLoaded", () => {
     sendQuoteBtn.addEventListener("click", () => {
       const entries = Object.entries(state.selected);
       if (entries.length === 0) {
-        const defaultMsg =
-          "Olá! Vim pelo site da NanaClean e gostaria de solicitar um orçamento em Campinas.";
-        window.open(
-          `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultMsg)}`,
-          "_blank",
-          "noopener,noreferrer",
+        openWhatsapp(
+          "Olá! Vim pelo site da DaisyClean e gostaria de solicitar um orçamento em Campinas.",
         );
         return;
       }
 
       let total = 0;
-      const lines = entries.map(([id, qty]) => {
-        const item = CATALOGO.find((entry) => entry.id === id);
-        const subtotal = item.preco * qty;
-        total += subtotal;
-        return `• ${qty}x ${item.nome} (${item.detalhe}) — ${formatBRL(subtotal)}`;
-      });
+      const lines = entries
+        .map(([id, qty]) => {
+          const item = CATALOGO.find((entry) => entry.id === id);
+          if (!item) return null;
+          const subtotal = item.preco * qty;
+          total += subtotal;
+          return `• ${qty}x ${item.nome} (${item.detalhe}) — ${formatBRL(subtotal)}`;
+        })
+        .filter(Boolean);
 
       const message = [
-        "Olá! Vim pelo simulador do site da *NanaClean* e gostaria de agendar em *Campinas*:",
+        "Olá! Vim pelo simulador do site da *DaisyClean* e gostaria de agendar em *Campinas*:",
         "",
         ...lines,
         "",
         `*Total estimado:* ${formatBRL(total)}`,
       ].join("\n");
 
-      window.open(
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
-        "_blank",
-        "noopener,noreferrer",
-      );
+      openWhatsapp(message);
     });
   }
 
