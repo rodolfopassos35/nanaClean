@@ -104,7 +104,14 @@ document.addEventListener("DOMContentLoaded", () => {
       categoria: "Poltronas e Cadeiras",
       nome: "Cadeira de Jantar",
       detalhe: "Assento e encosto",
-      preco: 35,
+      preco: 50,
+    },
+    {
+      id: "cadeira-escritorio",
+      categoria: "Poltronas e Cadeiras",
+      nome: "Cadeira de Escritório",
+      detalhe: "Assento e encosto",
+      preco: 50,
     },
     {
       id: "puff",
